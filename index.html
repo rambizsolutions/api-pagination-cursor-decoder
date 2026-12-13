@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination Cursor Decoder</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Pagination Cursor Decoder</h1>
+  <p class="sub">Paste a cursor or next-page token. It detects the encoding, decodes the fields, explains what the API is paginating on, and lets you re-encode an edited cursor.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <label for="input">Cursor / next-page token</label>
+    <textarea id="input" rows="4" spellcheck="false" placeholder="eyJvZmZzZXQiOjIwLCJ0cyI6MTcwMDAwMDAwMH0="></textarea>
+    <div class="row">
+      <button id="decode" type="button">Decode</button>
+      <button id="clear" type="button" class="ghost">Clear</button>
+      <span id="detected" class="badge" aria-live="polite"></span>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section class="panel" id="result-panel" hidden>
+    <h2>Decoded fields</h2>
+    <table id="fields">
+      <thead><tr><th>Field</th><th>Value</th><th>Meaning</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2>Likely pagination strategy</h2>
+    <p id="strategy" class="strategy"></p>
+    <h2>Raw decoded payload</h2>
+    <pre id="raw"></pre>
+  </section>
+
+  <section class="panel" id="edit-panel" hidden>
+    <h2>Re-encode an edited cursor</h2>
+    <p class="hint">Edit the JSON payload below, then re-encode it in the original encoding.</p>
+    <textarea id="edit" rows="6" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="encode" type="button">Re-encode</button>
+      <button id="copy" type="button" class="ghost">Copy</button>
+    </div>
+    <p id="encode-error" class="error" role="alert"></p>
+    <label for="output">New cursor</label>
+    <textarea id="output" rows="3" readonly spellcheck="false"></textarea>
+  </section>
+</main>
+
+<footer>
+  <p>Runs entirely offline in your browser. Nothing is sent anywhere.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
